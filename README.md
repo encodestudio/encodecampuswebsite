@@ -1,145 +1,89 @@
-# Encode Campus — Website
+# Encode Campus — website
 
 Marketing website for **Encode Campus**, the Education Operating & Governance Platform.
+A static React site hosted on **Cloudflare Pages**, with form handling in **Pages Functions**
+and lead storage in **Cloudflare D1**. No Django, no MySQL, no servers to run.
 
-- **Frontend:** React (Vite) + React Router + Recharts
-- **Backend:** Django + Django REST Framework
-- **Database:** MySQL (`EncodeCampusWebsite`)
+| Layer | Tech |
+|---|---|
+| UI | React 18 · React Router 6 · Vite 5 · plain CSS (design tokens) · no UI/chart libraries |
+| Rendering | Build-time prerender of every route to static HTML, then client hydration |
+| Forms | Cloudflare Pages Functions (`functions/api/*`) · D1 (SQLite) · Resend email · Turnstile (optional) |
+| Hosting | Cloudflare Pages — `https://encodecampus.encodestudio.in` |
 
-The design follows the *Encode Campus Website Visual Design System* (navy/blue/mist
-palette, Inter, restrained cards, dashboard-forward hero, connected-data motif,
-governance sections, pricing calculator, FAQ accordion).
+## How it works
 
 ```
-encodecampus-website/
-├── backend/     Django project (API + admin + seed data)
-└── frontend/    React single-page app
+npm run build
+  ├─ vite build               → dist/ (hashed JS/CSS/fonts + HTML template)
+  ├─ vite build --ssr         → dist-server/entry-server.js
+  └─ scripts/prerender.mjs    → dist/<route>.html for all 43 routes, 404.html, sitemap.xml, robots.txt
 ```
 
----
+Visitors get real HTML for every URL (fast first paint, good SEO); React then hydrates it.
+The Book-a-demo / Contact / Newsletter forms `POST` to `/api/*`, handled by the Functions in
+`functions/api/`, which validate → store the lead in D1 → email you + send the customer an
+acknowledgement.
 
-## 1. Backend
+## Project layout
 
-### Prerequisites
-- Python 3.11+
-- MySQL running locally, database `EncodeCampusWebsite` created, user `root`
+```
+src/
+  routes.jsx            route table: path, <title>, description, JSON-LD (single source of truth)
+  App.jsx               shell + routing
+  entry-client.jsx      hydrates (or renders, in dev)
+  entry-server.jsx      used at build time for prerendering
+  data/                 site copy: modules, solutions, pricing, FAQs, articles, mock-up data
+  components/           ui primitives, charts (SVG), product mock-ups, page sections, forms
+  pages/                one file per page
+  styles/               base (tokens) · chrome · mocks · sections · pages
+  lib/                  pricing model (+tests), hooks, SEO helpers, form client
+server/                 form pipeline shared by the Functions: validate · emails · db · handler (+tests)
+functions/api/          Cloudflare Pages Functions: demo, contact, newsletter, health
+migrations/             D1 schema
+scripts/prerender.mjs   static site generation
+public/                 favicon, brand images, _headers (security + caching), manifest, OG image
+docs/DEPLOY.md          Cloudflare setup, step by step
+```
 
-### Setup
+## Develop
+
+Requires Node 20+.
 
 ```bash
-cd backend
-python -m venv .venv && .venv\Scripts\activate      # optional
-pip install -r requirements.txt
-copy .env.example .env                               # then edit .env
-```
-
-Set your MySQL password in `backend/.env`:
-
-```
-DB_NAME=EncodeCampusWebsite
-DB_USER=root
-DB_PASSWORD=your-mysql-password
-DB_HOST=127.0.0.1
-DB_PORT=3306
-```
-
-### Migrate, seed, run
-
-```bash
-python manage.py migrate
-python manage.py seed_content --demo-leads          # marketing content + sample leads
-python manage.py createsuperuser                    # optional (admin UI)
-python manage.py runserver 127.0.0.1:8000
-```
-
-Run `python manage.py createsuperuser` to create your own admin login.
-Admin UI: http://127.0.0.1:8000/admin/
-
-### API
-
-| Method | Endpoint | Purpose |
-|--------|----------|---------|
-| GET  | `/api/health/` | health check |
-| GET  | `/api/features/`, `/api/features/<slug>/` | module content |
-| GET  | `/api/solutions/`, `/api/solutions/<slug>/` | institution-type pages |
-| GET  | `/api/pricing-plans/?institution_type=school` | pricing plans |
-| GET  | `/api/pricing/calculate/?institution_type=&plan=&students=` | live calculator |
-| GET  | `/api/faqs/` | FAQ entries |
-| GET  | `/api/blog-posts/` | resources |
-| GET  | `/api/insights/leads/` | aggregated (non-PII) demo-request metrics |
-| POST | `/api/demo-requests/` | Book-a-Demo form |
-| POST | `/api/contact/` | Contact form |
-| POST | `/api/newsletter/` | footer subscribe |
-
-### Tests
-
-```bash
-python manage.py test api
-```
-
----
-
-## 2. Frontend
-
-### Prerequisites
-- Node 18+
-
-### Setup & run
-
-```bash
-cd frontend
 npm install
-npm run dev            # http://localhost:5173  (proxies /api -> :8000)
+npm run dev            # UI with hot reload → http://localhost:5173
+npm test               # 31 unit tests (validation, emails, form pipeline, pricing)
 ```
 
-Production build:
+To exercise the forms locally, run the real Pages runtime (static files + Functions + a local D1):
 
 ```bash
-npm run build          # outputs to frontend/dist
-npm run preview
+cp .dev.vars.example .dev.vars     # local settings; EMAIL_DRY_RUN=true logs emails instead of sending
+npm run db:migrate:local           # create the local D1 tables
+npm run build
+npm run cf:dev                     # → http://localhost:8788  (GET /api/health shows what is configured)
 ```
 
-Set `VITE_API_BASE` at build time to point at a deployed API (defaults to `/api`).
+Inspect local leads with `npm run db:query:local -- "SELECT * FROM demo_requests"`.
 
-### Key pages
+> Want hot reload **and** a working API? Run `npm run dev` in one terminal and
+> `npm run cf:dev:proxy` in another, then use http://localhost:8788.
 
-`/` home · `/platform` · `/features` + `/features/:slug` · `/solutions` +
-`/solutions/:slug` · `/pricing` · `/governance` · `/analytics` · `/security` ·
-`/why-encode-campus` · `/product-tour` · `/resources` · `/faq` · `/insights` ·
-`/about` · `/contact` · `/demo`
+## Deploy
 
----
+See **[docs/DEPLOY.md](docs/DEPLOY.md)** — create the D1 database, connect the repo to Cloudflare
+Pages, add the secrets, attach `encodecampus.encodestudio.in`, verify.
 
-## 3. Brand assets
+## Content & design notes
 
-- `frontend/src/assets/encodecampus-logo.png` — official logo lockup, used in the
-  header (full colour) and footer (reversed to white via CSS filter) by
-  `src/components/Logo.jsx`.
-- `frontend/public/` — `encodecampus-icon.png` and `favicon.ico` for the browser tab.
-
----
-
-## 4. Deployment
-
-Production deploy to a single AWS EC2 box (nginx + gunicorn + Django + MySQL,
-serving `https://encodecampus.encodestudio.in`) is documented in
-[`deploy/DEPLOY.md`](deploy/DEPLOY.md), with:
-
-- `deploy/provision.sh` — one-time server setup.
-- `deploy/deploy.sh` — pull + build + migrate + restart on each release.
-- `deploy/gunicorn.service`, `deploy/nginx-encodecampus.conf`,
-  `deploy/encodecampus.env.example`.
-
-`settings.py` turns on HSTS, secure cookies, SSL redirect and the
-forwarded-proto header automatically whenever `DJANGO_DEBUG=False`, and
-serves collected static via WhiteNoise.
-
----
-
-## 5. Notes
-
-- CORS is restricted to the dev frontend origin in `settings.py` /
-  `CORS_ALLOWED_ORIGINS`; add your production origin there.
-- `seed_content` is idempotent — safe to re-run.
-- Time-zone month bucketing for `/api/insights/leads/` is done in Python so it
-  works without MySQL time-zone tables installed.
+- **Brand**: logo lockup in `public/brand/` (colour + reversed white), favicon unchanged.
+- **Palette / type**: Encode Navy `#0B1736`, Encode Blue `#2563EB`, a cyan accent taken from the
+  logo mark, Inter (self-hosted). The halftone dot field in the hero and dark sections echoes the logo.
+- **Product visuals** are built in HTML/CSS/SVG, not screenshots, and every one is labelled
+  "Illustrative data".
+- **Prices** live in `src/lib/pricing.js` (with tests) and `src/data/pricing.js`.
+- Public contact addresses are intentionally not published on the site; leads go through the forms.
+  Add a public address in `src/pages/Contact.jsx` if you want one.
+- `src/pages/Legal.jsx` contains plain-language privacy and terms drafts describing what this
+  site actually collects — have them reviewed before relying on them.

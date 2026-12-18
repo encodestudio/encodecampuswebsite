@@ -1,0 +1,142 @@
+/* Guides & articles. Body blocks: { h } heading, { p } paragraph, { ul } bullet list.
+   Written to be practical and free of invented statistics. */
+
+export const ARTICLES = [
+  {
+    slug: "how-to-digitise-a-school",
+    title: "How to Digitise a School: A Practical Framework",
+    category: "Guides",
+    excerpt:
+      "A step-by-step framework for moving a school from spreadsheets and registers to one connected platform — without disrupting the academic year.",
+    readMinutes: 6,
+    date: "2026-11-24",
+    body: [
+      { p: "Most schools don't lack data — they lack one place where it lives. Digitising a school is less about buying software and more about deciding what the single source of truth will be, then moving each team onto it in a sensible order." },
+      { h: "1. Start with the record, not the app" },
+      { p: "Every process in a school revolves around the student and the staff member. Get those two records right first — identity, guardians, class, section, documents — and every later module has something solid to attach to." },
+      { h: "2. Map where your data lives today" },
+      { ul: ["List every register, spreadsheet and tool in use and who owns each.", "Mark which ones duplicate each other (the same student in three files is normal).", "Decide the single owner of each field going forward."] },
+      { h: "3. Sequence the rollout" },
+      { p: "Resist switching everything on in one week. A workable order is: admissions and the student record; attendance and fees; academics, timetable and examinations; communication; then operations such as transport, library and inventory." },
+      { h: "4. Migrate cleanly" },
+      { p: "Clean before you import. Remove duplicates, standardise class and section names, and fill mandatory fields. Importing messy data just moves the mess into a new system." },
+      { h: "5. Train by role" },
+      { p: "A teacher needs attendance, marks and homework. A front-office user needs admissions and visitors. Management needs dashboards. Short, role-specific sessions beat one long all-hands training." },
+      { h: "6. Go live, then govern" },
+      { p: "After launch, the real value comes from leadership using dashboards, alerts and exception lists to run the institution — not from the data entry itself." },
+    ],
+  },
+  {
+    slug: "what-should-a-principal-see-on-a-school-dashboard",
+    title: "What Should a Principal See on a School Dashboard?",
+    category: "Leadership",
+    excerpt:
+      "The eight indicators every institutional leader should be able to see live: strength, admissions, attendance, fee collection, academic performance, staff, data quality and open exceptions.",
+    readMinutes: 5,
+    date: "2026-11-17",
+    body: [
+      { p: "A good leadership dashboard answers one question: what needs my attention today? It is not a wall of charts. Here are eight indicators worth having on the first screen." },
+      { ul: [
+        "Student strength — current enrolment by class, with movement in and out.",
+        "Admissions — the funnel from enquiry to admission, and seats still available.",
+        "Attendance — today's attendance and the trend, with classes falling below threshold.",
+        "Fee collection — demand, collected, outstanding and overdue.",
+        "Academic performance — class and subject trends, and students who may be at risk.",
+        "Staff — attendance, leave and vacancies.",
+        "Data quality — how complete and current the institutional data is.",
+        "Exceptions and approvals — what is overdue, stuck or waiting for a decision.",
+      ] },
+      { h: "Design principles" },
+      { p: "Show a small number of KPIs with context (trend, comparison), make exceptions impossible to miss, and let a leader drill from a number to the people and records behind it. If a number can't be acted on, it probably doesn't belong on the first screen." },
+    ],
+  },
+  {
+    slug: "how-to-improve-fee-collection-without-chasing-parents",
+    title: "How to Improve Fee Collection Without Chasing Parents",
+    category: "Guides",
+    excerpt:
+      "Why collection rate stalls, and how structured fee heads, instalments, automated reminders and a live ageing view change the outcome.",
+    readMinutes: 5,
+    date: "2026-11-10",
+    body: [
+      { p: "Late fees are rarely about unwillingness to pay. They are usually about unclear amounts, awkward due dates and reminders that arrive late or not at all. Fix the system and the chasing largely disappears." },
+      { h: "Make the demand clear" },
+      { p: "Define fee heads and structures per class and per student category, and apply discounts, scholarships and concessions through the system rather than by exception. Parents should see exactly what is due and why." },
+      { h: "Match instalments to reality" },
+      { p: "Instalment schedules that reflect how families actually budget reduce friction. Keep the schedule consistent year to year." },
+      { h: "Remind on a schedule, not on memory" },
+      { p: "Automate reminders at defined points before and after the due date, through the channels parents actually read — app, SMS, email or WhatsApp." },
+      { h: "Watch ageing, not just totals" },
+      { p: "A collection percentage hides where the risk sits. An ageing view — how long each amount has been outstanding — tells finance teams where to act first." },
+      { h: "Reconcile daily" },
+      { p: "Online payments and counter payments should land in the same ledger every day, so receipts, dues and reports never drift apart." },
+    ],
+  },
+  {
+    slug: "school-erp-vs-education-operating-and-governance-platform",
+    title: "School ERP vs Education Operating & Governance Platform",
+    category: "Comparison",
+    excerpt:
+      "Modules versus a connected platform: what actually changes when institutional data shares one model and governance is built in.",
+    readMinutes: 5,
+    date: "2026-11-03",
+    body: [
+      { p: "A traditional school ERP is a set of modules — fees here, attendance there, exams somewhere else — each with its own records and its own reports. An education operating and governance platform starts from a different premise: the institution has one set of connected data, and every module works on it." },
+      { h: "Modules vs a connected platform" },
+      { p: "In a module-based system the same student can exist in several places and quietly disagree with themselves. In a connected platform there is one student identity that every module consumes." },
+      { h: "Reports vs live intelligence" },
+      { p: "Reports are produced on request, after the fact. Live dashboards, alerts and exception lists let leadership see the institution as it is today." },
+      { h: "Manual workflows vs automation" },
+      { p: "Instead of someone remembering to chase low attendance or overdue fees, rules watch for those conditions and trigger the right workflow." },
+      { h: "Department management vs governance" },
+      { p: "Governance adds institutional health, data quality, approvals with SLAs, audit trails and central administration — the layer that lets leadership govern, not just manage." },
+    ],
+  },
+  {
+    slug: "building-a-data-driven-school",
+    title: "Building a Data-Driven School: From Records to Decisions",
+    category: "Leadership",
+    excerpt:
+      "Data quality, provenance and live dashboards — the ingredients that turn institutional activity into decisions management can trust.",
+    readMinutes: 5,
+    date: "2026-10-27",
+    body: [
+      { p: "Being data-driven isn't about having more data. It is about trusting the data you have and putting it in front of the right person at the right moment." },
+      { h: "Make quality measurable" },
+      { p: "Track completeness, duplicates, missing documents and freshness as numbers. If you can't say how complete your student data is, you can't rely on any report built from it." },
+      { h: "Know where data came from" },
+      { p: "Provenance — manual entry, import, integration, device, parent submission, teacher entry or system-generated — lets you judge how much to trust a value and trace it back when something looks wrong." },
+      { h: "Agree a small set of KPIs" },
+      { p: "Pick the handful of indicators that genuinely drive decisions — attendance, collection, academic progress, admissions conversion — and define each precisely." },
+      { h: "Close the loop" },
+      { p: "Pair each KPI with an alert and an owner. A number that nobody is responsible for changes nothing." },
+      { h: "Review on a rhythm" },
+      { p: "Weekly operational reviews and termly strategic reviews, run from the same dashboards, keep everyone looking at the same facts." },
+    ],
+  },
+  {
+    slug: "a-school-governance-framework-for-multi-campus-groups",
+    title: "A School Governance Framework for Multi-Campus Groups",
+    category: "Guides",
+    excerpt:
+      "Central administration, module entitlements, cross-campus analytics and exception monitoring for education groups running several institutions.",
+    readMinutes: 6,
+    date: "2026-10-20",
+    body: [
+      { p: "Running several campuses means balancing consistency with local autonomy. A workable governance framework separates what the centre controls from what each institution runs for itself." },
+      { h: "Central administration" },
+      { p: "The group creates and configures institutions, decides which modules each one can use, and manages subscriptions and platform-level users centrally." },
+      { h: "Institution-level control" },
+      { p: "Each institution manages its own roles, permissions, academic structure, workflows and day-to-day data — isolated from the others." },
+      { h: "Shared KPIs" },
+      { p: "Define a common set of indicators — attendance, collection, admissions, academic performance, data quality — so campuses can be compared like for like." },
+      { h: "Approvals with SLAs" },
+      { p: "Decide which decisions need group approval, set response-time SLAs, and have the platform escalate anything that sits too long." },
+      { h: "Cross-campus analytics and audit" },
+      { p: "Group leadership needs a consolidated view of health and exceptions across campuses, with an audit trail behind every sensitive action." },
+    ],
+  },
+];
+
+export const ARTICLE_BY_SLUG = Object.fromEntries(ARTICLES.map((a) => [a.slug, a]));
+export const ARTICLE_CATEGORIES = ["All", ...new Set(ARTICLES.map((a) => a.category))];

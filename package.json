@@ -1,0 +1,34 @@
+{
+  "name": "encodecampus-website",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Encode Campus marketing website \u2014 static React app + Cloudflare Pages Functions",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-server && node scripts/prerender.mjs",
+    "preview": "vite preview",
+    "cf:dev": "wrangler pages dev dist --port 8788",
+    "cf:dev:proxy": "wrangler pages dev --proxy 5173 --port 8788",
+    "db:migrate:local": "wrangler d1 migrations apply encodecampus --local",
+    "db:migrate:remote": "wrangler d1 migrations apply encodecampus --remote",
+    "test": "node --test \"server/**/*.test.js\" \"src/**/*.test.js\"",
+    "db:query:local": "wrangler d1 execute encodecampus --local --command",
+    "db:query:remote": "wrangler d1 execute encodecampus --remote --command",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name encodecampus --branch main"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11",
+    "wrangler": "^4.0.0"
+  }
+}

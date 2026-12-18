@@ -1,0 +1,19 @@
+# Cloudflare Pages configuration (source of truth for this project once deployed).
+# Docs: https://developers.cloudflare.com/pages/functions/wrangler-configuration/
+#
+# Nothing sensitive belongs in this public file. Addresses and keys are set as encrypted
+# secrets instead — see docs/DEPLOY.md (CONTACT_FORM_TO, CONTACT_FORM_CC, DEFAULT_FROM_EMAIL,
+# CUSTOMER_ACK_FROM, RESEND_API_KEY, IP_HASH_SALT, TURNSTILE_SECRET_KEY).
+name = "encodecampus"
+compatibility_date = "2025-01-01"
+pages_build_output_dir = "dist"
+
+# D1 database for leads.
+#   1. npx wrangler d1 create encodecampus
+#   2. paste the printed database_id below (it is an identifier, not a secret)
+#   3. npm run db:migrate:remote
+[[d1_databases]]
+binding = "DB"
+database_name = "encodecampus"
+database_id = "55104634-68c6-4a86-810b-1503acc87902"
+migrations_dir = "migrations"

@@ -1,18 +1,23 @@
-# Python / Django
-__pycache__/
-*.py[cod]
-*.sqlite3
-.venv/
-venv/
-backend/.env
-backend/staticfiles/
-
-# Node / Vite
+# deps / build
 node_modules/
-frontend/dist/
-frontend/.vite/
+dist/
+dist-server/
+.vite/
 
-# Editor / OS
+# local secrets & state — never commit
+.dev.vars
+.env
+.env.*
+!.env.example
+# .env.production may be committed: it only holds the public Turnstile site key
+!.env.production
+.wrangler/
+
+# legacy (Django era) leftovers
+backend/
+frontend/
+
+# editor / OS
 .DS_Store
 Thumbs.db
 .idea/
