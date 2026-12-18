@@ -17,7 +17,8 @@
     "db:migrate:remote": "wrangler d1 migrations apply encodecampus --remote",
     "test": "node --test \"server/**/*.test.js\" \"src/**/*.test.js\"",
     "db:query:local": "wrangler d1 execute encodecampus --local --command",
-    "db:query:remote": "wrangler d1 execute encodecampus --remote --command"
+    "db:query:remote": "wrangler d1 execute encodecampus --remote --command",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name encodecampus --branch main"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.1.0",
