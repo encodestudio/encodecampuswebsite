@@ -1,0 +1,10 @@
+# Copy to .dev.vars (gitignored) for `wrangler pages dev`.
+CONTACT_FORM_TO=you@example.com
+CONTACT_FORM_CC=
+DEFAULT_FROM_EMAIL=Encode Campus <web@example.com>
+CUSTOMER_ACK_FROM=you@example.com
+IP_HASH_SALT=local-dev-salt
+# Log emails instead of sending them:
+EMAIL_DRY_RUN=true
+# RESEND_API_KEY=re_xxx
+# TURNSTILE_SECRET_KEY=
